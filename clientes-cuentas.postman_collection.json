@@ -1,0 +1,82 @@
+{
+  "info": {
+    "name": "Clientes y Cuentas Microservicios",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Crear Cliente",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Juan Perez\",\n  \"email\": \"juan@mail.com\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/clientes",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["clientes"]
+        }
+      }
+    },
+    {
+      "name": "Listar Clientes",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8081/clientes?page=0&size=5",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["clientes"],
+          "query": [
+            { "key": "page", "value": "0" },
+            { "key": "size", "value": "5" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Crear Cuenta",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numeroCuenta\": \"1234567890\",\n  \"tipo\": \"AHORROS\",\n  \"saldo\": 1500,\n  \"clienteId\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8082/cuentas",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["cuentas"]
+        }
+      }
+    },
+    {
+      "name": "Listar Cuentas",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8082/cuentas?page=0&size=5",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["cuentas"],
+          "query": [
+            { "key": "page", "value": "0" },
+            { "key": "size", "value": "5" }
+          ]
+        }
+      }
+    }
+  ]
+}
